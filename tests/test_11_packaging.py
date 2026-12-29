@@ -311,7 +311,7 @@ def test_workflows_contract() -> None:
         "RWEBLY_NO_SANDBOX",
         "windows-latest",
         "ubuntu-latest",
-        "macos-latest",
+        "macos-15-intel",
         "ubuntu-22.04",
     ):
         assert token in ci, token
@@ -325,7 +325,7 @@ def test_workflows_contract() -> None:
         "environment:",
         "name: pypi",
         "macos-15-intel",
-        "aarch64-apple-darwin",
+        "universal2-apple-darwin",
         "scripts/check_release.py --allow-dirty",
         "playwright install --with-deps chromium",
     ):

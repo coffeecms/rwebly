@@ -67,7 +67,8 @@ python scripts/check_release.py
 
 3. The `Release` workflow will:
    * run Rust checks and the full test-suite,
-   * build abi3 wheels for Linux (x86_64, aarch64), Windows x64, macOS Intel and Apple Silicon,
+   * build abi3 wheels for Linux (x86_64, aarch64), Windows x64, and a macOS universal2 wheel
+     (Intel + Apple Silicon),
    * build the sdist,
    * publish to PyPI using OIDC trusted publishing,
    * create a GitHub Release with generated notes and all artifacts.

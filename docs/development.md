@@ -117,8 +117,8 @@ collection (>= 200) and benchmark population, then optionally builds wheel + sdi
   latest for 3.11/3.13), Windows and macOS with Playwright Chromium installed for real browser
   tests; plus a wheel/sdist build job checked with `twine check`.
 * `docs.yml` — `mkdocs build --strict` and GitHub Pages deployment.
-* `release.yml` — tag-triggered tests, abi3 wheels (Linux x86_64/aarch64, Windows x64, macOS Intel
-  and Apple Silicon), sdist, PyPI trusted publishing and GitHub Release.
+* `release.yml` — tag-triggered tests, abi3 wheels (Linux x86_64/aarch64, Windows x64, macOS
+  universal2 for Intel and Apple Silicon), sdist, PyPI trusted publishing and GitHub Release.
 
 ## How this project was built
 

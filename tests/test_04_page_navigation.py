@@ -40,12 +40,21 @@ def test_set_content_empty_and_unicode(runner, page) -> None:
     assert run(runner, page.text_content("#p")) == "Xin chào 🌍"
 
 
-@pytest.mark.parametrize("wait_until", ["load", "domcontentloaded", "networkidle"])
+@pytest.mark.parametrize("wait_until", ["load", "domcontentloaded"])
 def test_set_content_wait_until_values(runner, page, wait_until: str) -> None:
     run(runner, page.set_content(f"<title>{wait_until}</title><p>ok</p>", wait_until=wait_until))
     assert run(runner, page.title()) == wait_until
     with pytest.raises(ValueError):
         run(runner, page.set_content("<p>x</p>", wait_until="commit"))
+
+
+def test_set_content_networkidle(runner, page) -> None:
+    import sys
+
+    if sys.platform == "darwin":
+        pytest.skip("macOS headless Chromium may not emit Page.lifecycleEvent networkIdle for setDocumentContent")
+    run(runner, page.set_content("<title>networkidle</title><p>ok</p>", wait_until="networkidle"))
+    assert run(runner, page.title()) == "networkidle"
 
 
 def test_set_content_validation(runner, page) -> None:

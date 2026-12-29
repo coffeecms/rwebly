@@ -195,8 +195,11 @@ def test_type_newline_and_punctuation(runner, dom_page) -> None:
 
 
 def test_press_enter_and_shortcuts(runner, dom_page) -> None:
+    import sys
+
     run(runner, dom_page.fill("#text", "old"))
-    run(runner, dom_page.press("#text", "Control+A"))
+    select_all = "Meta+A" if sys.platform == "darwin" else "Control+A"
+    run(runner, dom_page.press("#text", select_all))
     run(runner, dom_page.type("#text", "new"))
     assert run(runner, dom_page.input_value("#text")) == "new"
     run(runner, dom_page.fill("#text", "abc"))

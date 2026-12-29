@@ -307,6 +307,7 @@ def test_workflows_contract() -> None:
         "maturin build --release --sdist --out dist",
         "twine check dist/*",
         "playwright install chromium",
+        "playwright install --with-deps chromium",
         "windows-latest",
         "ubuntu-latest",
         "macos-latest",
@@ -324,8 +325,8 @@ def test_workflows_contract() -> None:
         "name: pypi",
         "macos-15-intel",
         "aarch64-apple-darwin",
-        "playwright install chromium",
         "scripts/check_release.py --allow-dirty",
+        "playwright install --with-deps chromium",
     ):
         assert token in release, token
     docs = _text(".github/workflows/docs.yml")

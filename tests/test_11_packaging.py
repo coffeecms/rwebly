@@ -371,3 +371,4 @@ def test_check_release_script_is_importable() -> None:
     assert "Readiness" in script or "readiness" in script
     assert "rwebly" in script and "MintSource" in script
     assert "REQUIRED_FILES" in script
+    assert '"macos-15-intel" in ci' in script and '"universal2-apple-darwin"' in script

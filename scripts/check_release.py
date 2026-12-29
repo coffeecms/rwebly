@@ -275,9 +275,9 @@ def main(argv: list[str] | None = None) -> int:
     release = (ROOT / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     for token in ("cargo fmt", "cargo clippy", "cargo test", "pytest", "maturin", "playwright install chromium"):
         checker.check(token in ci, f"ci.yml contains {token!r}")
-    for token in ("PyO3/maturin-action", "pypi-publish", "release", "playwright install --with-deps chromium"):
+    for token in ("PyO3/maturin-action", "pypi-publish", "release", "playwright install --with-deps chromium", "universal2-apple-darwin"):
         checker.check(token in release, f"release.yml contains {token!r}")
-    checker.check("windows-latest" in ci and "ubuntu-latest" in ci and "macos-latest" in ci, "CI covers Windows, Linux and macOS")
+    checker.check("windows-latest" in ci and "ubuntu-latest" in ci and "macos-15-intel" in ci, "CI covers Windows, Linux and macOS")
     docs_workflow = (ROOT / ".github" / "workflows" / "docs.yml").read_text(encoding="utf-8")
     for token in ("mkdocs build --strict", "actions/upload-pages-artifact", "actions/deploy-pages", "pages: write"):
         checker.check(token in docs_workflow, f"docs.yml contains {token!r}")

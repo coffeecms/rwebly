@@ -25,7 +25,8 @@ def test_shared_browser_info(browser, browser_executable) -> None:
     assert browser.pid is not None and isinstance(browser.pid, int)
     assert browser.ws_endpoint.startswith("ws://127.0.0.1:")
     assert browser.user_data_dir is not None and browser.user_data_dir.is_dir()
-    assert browser.executable_path == browser_executable
+    assert browser.executable_path is not None
+    assert Path(browser.executable_path).resolve() == Path(browser_executable).resolve()
     assert browser.headless is True
     assert browser.pages == []
     assert "Browser" in repr(browser)

@@ -82,7 +82,7 @@ jobs:
 
       - name: Install Chromium system libraries (Linux)
         if: runner.os == 'Linux'
-        run: python -m playwright install-deps chromium
+        run: sudo python -m playwright install-deps chromium
 
       - name: Build and install the extension (editable)
         run: python -m pip install -e . --no-build-isolation

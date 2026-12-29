@@ -36,7 +36,7 @@ jobs:
       - name: Install Chromium for integration tests
         run: |
           python -m playwright install chromium
-          python -m playwright install-deps chromium
+          sudo python -m playwright install-deps chromium
 
       - name: Lint and test
         run: |

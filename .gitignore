@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv*/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+site/
+
+# Rust
+target/
+**/*.rs.bk
+
+# Native build outputs inside the package
+python/rwebly/_core*.pyd
+python/rwebly/_core*.so
+python/rwebly/_core*.dylib
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Benchmark scratch and partial scenario outputs
+.benchmarks/
+benchmarks/results/latest.*.json
+benchmarks/results/latest.*.md

@@ -1,0 +1,469 @@
+{
+  "suite": "rwebly-vs-playwright",
+  "rwebly_version": "1.0.0",
+  "generated_at": "2026-12-29T07:49:48Z",
+  "platform": {
+    "system": "Windows",
+    "release": "10",
+    "machine": "AMD64",
+    "python": "3.11.2"
+  },
+  "browser": {
+    "name": "chromium",
+    "path": "C:\\Users\\tienlm\\AppData\\Local\\ms-playwright\\chromium-1254\\chrome-win64\\chrome.exe",
+    "version": "Chrome/158.0.8127.18"
+  },
+  "runs": 3,
+  "iterations": {
+    "navigation": 15,
+    "dom_actions": 100
+  },
+  "scenarios": {
+    "startup": {
+      "rwebly": {
+        "median": {
+          "memory": {
+            "aux_driver_rss_mb": 0.0,
+            "browser_tree_rss_mb": 443.79,
+            "process_count": 11.0,
+            "python_rss_mb": 35.53,
+            "total_tree_rss_mb": 479.23
+          },
+          "startup_ms": 446.3
+        },
+        "samples": [
+          {
+            "startup_ms": 1386.72,
+            "memory": {
+              "python_rss_mb": 35.53,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 466.74,
+              "total_tree_rss_mb": 502.27,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 399.19,
+            "memory": {
+              "python_rss_mb": 35.44,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 443.79,
+              "total_tree_rss_mb": 479.23,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 446.3,
+            "memory": {
+              "python_rss_mb": 35.59,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 443.63,
+              "total_tree_rss_mb": 479.23,
+              "process_count": 11
+            }
+          }
+        ]
+      },
+      "playwright": {
+        "median": {
+          "memory": {
+            "aux_driver_rss_mb": 73.68,
+            "browser_tree_rss_mb": 417.16,
+            "process_count": 10.0,
+            "python_rss_mb": 42.05,
+            "total_tree_rss_mb": 532.89
+          },
+          "startup_ms": 410.8
+        },
+        "samples": [
+          {
+            "startup_ms": 410.8,
+            "memory": {
+              "python_rss_mb": 41.79,
+              "aux_driver_rss_mb": 73.45,
+              "browser_tree_rss_mb": 414.64,
+              "total_tree_rss_mb": 529.88,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 436.92,
+            "memory": {
+              "python_rss_mb": 42.11,
+              "aux_driver_rss_mb": 74.07,
+              "browser_tree_rss_mb": 428.88,
+              "total_tree_rss_mb": 545.06,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 396.72,
+            "memory": {
+              "python_rss_mb": 42.05,
+              "aux_driver_rss_mb": 73.68,
+              "browser_tree_rss_mb": 417.16,
+              "total_tree_rss_mb": 532.89,
+              "process_count": 10
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "total_tree_rss_reduction_pct": 10.1,
+        "driver_layer_rss_rwebly_mb": 35.53,
+        "driver_layer_rss_playwright_mb": 115.73,
+        "driver_layer_rss_reduction_pct": 69.3,
+        "python_rss_reduction_pct": 15.5,
+        "aux_driver_rss_saved_mb": 73.68
+      }
+    },
+    "workflow": {
+      "rwebly": {
+        "median": {
+          "memory": {
+            "aux_driver_rss_mb": 0.0,
+            "browser_tree_rss_mb": 470.91,
+            "process_count": 11.0,
+            "python_rss_mb": 35.96,
+            "total_tree_rss_mb": 507.07
+          },
+          "screenshot_bytes": 12323.0,
+          "startup_ms": 444.68,
+          "workflow_ms": 161.16
+        },
+        "samples": [
+          {
+            "startup_ms": 468.39,
+            "workflow_ms": 161.16,
+            "screenshot_bytes": 12323,
+            "memory": {
+              "python_rss_mb": 36.16,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 470.91,
+              "total_tree_rss_mb": 507.07,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 444.68,
+            "workflow_ms": 153.91,
+            "screenshot_bytes": 12323,
+            "memory": {
+              "python_rss_mb": 35.96,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 471.42,
+              "total_tree_rss_mb": 507.39,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 403.27,
+            "workflow_ms": 182.64,
+            "screenshot_bytes": 12323,
+            "memory": {
+              "python_rss_mb": 35.91,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 469.24,
+              "total_tree_rss_mb": 505.15,
+              "process_count": 11
+            }
+          }
+        ]
+      },
+      "playwright": {
+        "median": {
+          "memory": {
+            "aux_driver_rss_mb": 75.57,
+            "browser_tree_rss_mb": 453.57,
+            "process_count": 10.0,
+            "python_rss_mb": 42.14,
+            "total_tree_rss_mb": 571.3
+          },
+          "screenshot_bytes": 13399.0,
+          "startup_ms": 450.23,
+          "workflow_ms": 247.95
+        },
+        "samples": [
+          {
+            "startup_ms": 469.26,
+            "workflow_ms": 230.47,
+            "screenshot_bytes": 13399,
+            "memory": {
+              "python_rss_mb": 42.05,
+              "aux_driver_rss_mb": 75.69,
+              "browser_tree_rss_mb": 453.57,
+              "total_tree_rss_mb": 571.3,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 450.23,
+            "workflow_ms": 247.95,
+            "screenshot_bytes": 13399,
+            "memory": {
+              "python_rss_mb": 42.14,
+              "aux_driver_rss_mb": 75.43,
+              "browser_tree_rss_mb": 458.1,
+              "total_tree_rss_mb": 575.68,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 419.03,
+            "workflow_ms": 256.87,
+            "screenshot_bytes": 13399,
+            "memory": {
+              "python_rss_mb": 42.49,
+              "aux_driver_rss_mb": 75.57,
+              "browser_tree_rss_mb": 453.09,
+              "total_tree_rss_mb": 571.14,
+              "process_count": 10
+            }
+          }
+        ]
+      },
+      "comparison": {
+        "total_tree_rss_reduction_pct": 11.2,
+        "driver_layer_rss_rwebly_mb": 35.96,
+        "driver_layer_rss_playwright_mb": 117.71,
+        "driver_layer_rss_reduction_pct": 69.5,
+        "python_rss_reduction_pct": 14.7,
+        "aux_driver_rss_saved_mb": 75.57
+      }
+    },
+    "navigation": {
+      "rwebly": {
+        "median": {
+          "iterations": 15.0,
+          "memory": {
+            "aux_driver_rss_mb": 0.0,
+            "browser_tree_rss_mb": 473.33,
+            "process_count": 10.0,
+            "python_rss_mb": 36.37,
+            "total_tree_rss_mb": 509.74
+          },
+          "navigation_ms_mean": 15.21,
+          "navigation_ms_median": 14.25,
+          "startup_ms": 402.84
+        },
+        "samples": [
+          {
+            "startup_ms": 402.84,
+            "navigation_ms_median": 14.88,
+            "navigation_ms_mean": 15.35,
+            "iterations": 15,
+            "memory": {
+              "python_rss_mb": 36.27,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 473.29,
+              "total_tree_rss_mb": 509.56,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 409.76,
+            "navigation_ms_median": 14.25,
+            "navigation_ms_mean": 15.21,
+            "iterations": 15,
+            "memory": {
+              "python_rss_mb": 36.41,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 473.33,
+              "total_tree_rss_mb": 509.74,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 372.86,
+            "navigation_ms_median": 14.21,
+            "navigation_ms_mean": 14.53,
+            "iterations": 15,
+            "memory": {
+              "python_rss_mb": 36.37,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 474.25,
+              "total_tree_rss_mb": 510.62,
+              "process_count": 10
+            }
+          }
+        ]
+      },
+      "playwright": {
+        "median": {
+          "iterations": 15.0,
+          "memory": {
+            "aux_driver_rss_mb": 75.56,
+            "browser_tree_rss_mb": 460.0,
+            "process_count": 11.0,
+            "python_rss_mb": 42.59,
+            "total_tree_rss_mb": 578.14
+          },
+          "navigation_ms_mean": 13.11,
+          "navigation_ms_median": 12.51,
+          "startup_ms": 468.38
+        },
+        "samples": [
+          {
+            "startup_ms": 457.66,
+            "navigation_ms_median": 12.51,
+            "navigation_ms_mean": 13.11,
+            "iterations": 15,
+            "memory": {
+              "python_rss_mb": 42.57,
+              "aux_driver_rss_mb": 75.61,
+              "browser_tree_rss_mb": 458.2,
+              "total_tree_rss_mb": 576.38,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 482.79,
+            "navigation_ms_median": 12.79,
+            "navigation_ms_mean": 13.44,
+            "iterations": 15,
+            "memory": {
+              "python_rss_mb": 42.59,
+              "aux_driver_rss_mb": 75.17,
+              "browser_tree_rss_mb": 462.78,
+              "total_tree_rss_mb": 580.53,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 468.38,
+            "navigation_ms_median": 12.3,
+            "navigation_ms_mean": 12.89,
+            "iterations": 15,
+            "memory": {
+              "python_rss_mb": 42.59,
+              "aux_driver_rss_mb": 75.56,
+              "browser_tree_rss_mb": 460.0,
+              "total_tree_rss_mb": 578.14,
+              "process_count": 11
+            }
+          }
+        ]
+      }
+    },
+    "dom_actions": {
+      "rwebly": {
+        "median": {
+          "dom_actions_iterations": 100.0,
+          "dom_actions_ops_per_sec": 445.4,
+          "dom_actions_total_ms": 673.58,
+          "memory": {
+            "aux_driver_rss_mb": 0.0,
+            "browser_tree_rss_mb": 476.41,
+            "process_count": 10.0,
+            "python_rss_mb": 47.17,
+            "total_tree_rss_mb": 523.57
+          },
+          "startup_ms": 379.21
+        },
+        "samples": [
+          {
+            "startup_ms": 379.21,
+            "dom_actions_total_ms": 677.61,
+            "dom_actions_iterations": 100,
+            "dom_actions_ops_per_sec": 442.7,
+            "memory": {
+              "python_rss_mb": 47.09,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 477.29,
+              "total_tree_rss_mb": 524.38,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 393.7,
+            "dom_actions_total_ms": 665.39,
+            "dom_actions_iterations": 100,
+            "dom_actions_ops_per_sec": 450.9,
+            "memory": {
+              "python_rss_mb": 47.17,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 476.41,
+              "total_tree_rss_mb": 523.57,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 374.4,
+            "dom_actions_total_ms": 673.58,
+            "dom_actions_iterations": 100,
+            "dom_actions_ops_per_sec": 445.4,
+            "memory": {
+              "python_rss_mb": 47.26,
+              "aux_driver_rss_mb": 0.0,
+              "browser_tree_rss_mb": 467.31,
+              "total_tree_rss_mb": 514.57,
+              "process_count": 10
+            }
+          }
+        ]
+      },
+      "playwright": {
+        "median": {
+          "dom_actions_iterations": 100.0,
+          "dom_actions_ops_per_sec": 349.6,
+          "dom_actions_total_ms": 858.21,
+          "memory": {
+            "aux_driver_rss_mb": 77.17,
+            "browser_tree_rss_mb": 478.06,
+            "process_count": 11.0,
+            "python_rss_mb": 42.54,
+            "total_tree_rss_mb": 597.9
+          },
+          "startup_ms": 447.7
+        },
+        "samples": [
+          {
+            "startup_ms": 447.7,
+            "dom_actions_total_ms": 858.13,
+            "dom_actions_iterations": 100,
+            "dom_actions_ops_per_sec": 349.6,
+            "memory": {
+              "python_rss_mb": 42.54,
+              "aux_driver_rss_mb": 77.3,
+              "browser_tree_rss_mb": 478.06,
+              "total_tree_rss_mb": 597.9,
+              "process_count": 11
+            }
+          },
+          {
+            "startup_ms": 426.21,
+            "dom_actions_total_ms": 861.05,
+            "dom_actions_iterations": 100,
+            "dom_actions_ops_per_sec": 348.4,
+            "memory": {
+              "python_rss_mb": 42.69,
+              "aux_driver_rss_mb": 77.17,
+              "browser_tree_rss_mb": 465.16,
+              "total_tree_rss_mb": 585.02,
+              "process_count": 10
+            }
+          },
+          {
+            "startup_ms": 475.89,
+            "dom_actions_total_ms": 858.21,
+            "dom_actions_iterations": 100,
+            "dom_actions_ops_per_sec": 349.6,
+            "memory": {
+              "python_rss_mb": 42.45,
+              "aux_driver_rss_mb": 77.16,
+              "browser_tree_rss_mb": 480.04,
+              "total_tree_rss_mb": 599.65,
+              "process_count": 11
+            }
+          }
+        ]
+      }
+    }
+  },
+  "notes": [
+    "Same Chromium executable and headless viewport (1280x720) for both engines.",
+    "Memory is RSS summed over the Python process, auxiliary driver processes and the browser process tree.",
+    "RSS sums double-count shared pages; treat them as an upper-bound footprint.",
+    "RWebly used default settings (stealth=True). Playwright used default launch configuration."
+  ]
+}

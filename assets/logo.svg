@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">RWebly logo</title>
+  <desc id="desc">A rounded dark tile with a teal R monogram and amber cursor arrow, the lightweight Chrome DevTools Protocol automation library by MintSource.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="110" x2="400" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M96 408c52-36 88-88 112-156 22-62 60-104 128-122" fill="none" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="10" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <path d="M138 392V120h126c68 0 112 38 112 98 0 44-24 76-64 90l82 84-74 0-68-76h-42v76h-72zm72-136h50c32 0 52-16 52-42 0-26-20-40-52-40h-50v82z" fill="url(#accent)"/>
+    <path d="M330 318l70 28-32 18-18 34-20-80z" fill="#fbbf24" stroke="#0f172a" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+  <circle cx="404" cy="112" r="22" fill="#2dd4bf" opacity="0.9"/>
+  <circle cx="440" cy="160" r="10" fill="#fbbf24" opacity="0.9"/>
+</svg>

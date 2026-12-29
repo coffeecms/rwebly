@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 420" role="img" aria-labelledby="title desc">
+  <title id="title">RWebly architecture</title>
+  <desc id="desc">Async Python code talks to the asyncio CDP WebSocket transport, which streams JSON-RPC to Chrome over the DevTools Protocol. A Rust PyO3 helper discovers browsers and reads DevToolsActivePort.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111c2e"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2dd4bf"/>
+    </marker>
+    <style>
+      .box { fill: url(#panel); stroke: #1f3b4d; stroke-width: 2; rx: 18; }
+      .title { font: 700 22px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
+      .body { font: 15px 'Segoe UI', Arial, sans-serif; fill: #94a3b8; }
+      .code { font: 14px Consolas, 'DejaVu Sans Mono', monospace; fill: #5eead4; }
+      .tag { font: 700 13px 'Segoe UI', Arial, sans-serif; fill: #0f172a; }
+    </style>
+  </defs>
+  <rect width="1040" height="420" rx="28" fill="#0b1220"/>
+  <text x="40" y="56" class="title">RWebly architecture — pure async CDP, zero page injection</text>
+  <rect x="40" y="100" width="220" height="180" class="box"/>
+  <text x="62" y="140" class="title">Your Python app</text>
+  <text x="62" y="172" class="body">async / await API</text>
+  <text x="62" y="198" class="code">launch() · Page · Locator</text>
+  <text x="62" y="224" class="body">BrowserContext isolation</text>
+  <text x="62" y="250" class="body">Playwright-style DX</text>
+  <rect x="320" y="100" width="220" height="180" class="box"/>
+  <text x="342" y="140" class="title">CDPConnection</text>
+  <text x="342" y="172" class="body">asyncio WebSocket</text>
+  <text x="342" y="198" class="code">websockets ≥ 12</text>
+  <text x="342" y="224" class="body">JSON-RPC ids, events,</text>
+  <text x="342" y="250" class="body">waiter contexts, backlog</text>
+  <rect x="600" y="100" width="400" height="180" class="box"/>
+  <text x="622" y="140" class="title">Chrome / Chromium / Edge</text>
+  <text x="622" y="172" class="code">ws://127.0.0.1:&lt;ephemeral&gt;/devtools/browser/…</text>
+  <text x="622" y="200" class="body">Page · Runtime · DOM · Network · Input · Emulation</text>
+  <text x="622" y="226" class="body">Real mouse &amp; keyboard events, no stealth patches,</text>
+  <text x="622" y="252" class="body">no Page.addScriptToEvaluateOnNewDocument</text>
+  <line x1="260" y1="190" x2="316" y2="190" stroke="#2dd4bf" stroke-width="3" marker-end="url(#arrow)"/>
+  <line x1="540" y1="190" x2="596" y2="190" stroke="#2dd4bf" stroke-width="3" marker-end="url(#arrow)"/>
+  <rect x="40" y="314" width="490" height="70" class="box"/>
+  <text x="62" y="344" class="title">Rust _core (PyO3, abi3-py39)</text>
+  <text x="62" y="368" class="body">portable browser discovery · Playwright cache scan · DevToolsActivePort parser</text>
+  <rect x="560" y="314" width="440" height="70" class="box"/>
+  <text x="582" y="344" class="title">No Selenium · no Node driver</text>
+  <text x="582" y="368" class="body">No --enable-automation by default → navigator.webdriver stays false</text>
+</svg>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Form Page</title>
+</head>
+<body>
+  <h1>Form</h1>
+  <form id="form" action="/submit" method="get">
+    <input id="name" name="name" type="text" value="">
+    <input id="email" name="email" type="email" value="">
+    <select id="color" name="color">
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+    </select>
+    <input id="agree" name="agree" type="checkbox" value="yes">
+    <button id="submit" type="submit">Submit</button>
+  </form>
+  <form id="quick-form" action="/submit" method="get">
+    <input id="q" name="q" type="text" value="">
+    <button id="quick-submit" type="submit">Quick submit</button>
+  </form>
+</body>
+</html>

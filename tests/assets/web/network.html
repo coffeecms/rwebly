@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Network Page</title>
+</head>
+<body>
+  <h1>Network</h1>
+  <div id="done">pending</div>
+  <script>
+    (async () => {
+      try {
+        const response = await fetch('/api/slow?ms=350');
+        const data = await response.json();
+        document.getElementById('done').textContent = data.ok ? 'done' : 'error';
+      } catch (error) {
+        document.getElementById('done').textContent = 'failed';
+      }
+    })();
+  </script>
+</body>
+</html>

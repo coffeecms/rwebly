@@ -1,0 +1,57 @@
+site_name: RWebly
+site_url: https://coffeecms.github.io/rwebly/
+site_description: >-
+  RWebly is a lightweight async Chrome DevTools Protocol automation library for Python —
+  no Node driver, no Selenium, no injected scripts. A memory-efficient Playwright and
+  Selenium alternative with a Rust PyO3 core. Developed by MintSource (https://mintsource.dev).
+site_author: MintSource
+copyright: Copyright &copy; 2026 <a href="https://mintsource.dev/?utm_source=docs&utm_medium=docs&utm_campaign=rwebly&utm_content=copyright">MintSource</a> — independent software studio
+repo_url: https://github.com/coffeecms/rwebly
+repo_name: coffeecms/rwebly
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+nav:
+  - Home: index.md
+  - Migration guide: migration.md
+  - Architecture: architecture.md
+  - API reference: api.md
+  - Performance & benchmarks: performance.md
+  - Development & MintSource: development.md
+  - Tiếng Việt: vi/README.md
+
+theme:
+  name: material
+  language: en
+  palette:
+    primary: teal
+    accent: amber
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+    - search.highlight
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/coffeecms
+      name: coffeecms on GitHub
+    - icon: material/web
+      link: https://mintsource.dev/?utm_source=docs&utm_medium=docs&utm_campaign=rwebly&utm_content=social
+      name: MintSource — software studio
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+
+extra_css: []
+
+strict: true

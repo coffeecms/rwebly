@@ -1,0 +1,33 @@
+{
+  "project": "rwebly",
+  "version": "1.0.0",
+  "developer": "MintSource",
+  "base": "assets",
+  "files": [
+    {
+      "path": "assets/architecture.svg",
+      "bytes": 3328,
+      "sha256": "cda20188337ecd60605f5e5d0297cfc11f35a09f8b8bab77cc5b9c301f0e6ce8"
+    },
+    {
+      "path": "assets/favicon.png",
+      "bytes": 3221,
+      "sha256": "5450f7d6d5aba6fc982ee20c1f7fa115bda3521912d8533024ec2b7135d5daa7"
+    },
+    {
+      "path": "assets/logo.png",
+      "bytes": 5075,
+      "sha256": "7a6738e5f3161f9246e5bc8a713f311427c6d35f826e8c99b1b75e314d39a549"
+    },
+    {
+      "path": "assets/logo.svg",
+      "bytes": 1614,
+      "sha256": "6e0d157bffc1d9a7947ef6f996d5fff8969778778ec99f8964c21db39c5a8484"
+    },
+    {
+      "path": "assets/social-preview.png",
+      "bytes": 92040,
+      "sha256": "2dd4e9fc1a9951a7cef9f1f5d6902d606c5feb3e0399fa52321d0bb0395f24f4"
+    }
+  ]
+}

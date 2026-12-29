@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an API, transport or documentation improvement
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what blocks you today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: API sketch, code sample or expected behavior
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Playwright/Selenium equivalents or raw CDP workarounds you tried
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Project constraints
+      options:
+        - label: This proposal can be implemented without injecting scripts into pages.
+          required: false
+        - label: This proposal does not require a Node.js driver or Selenium.
+          required: false
+        - label: This proposal keeps the runtime dependency footprint small.
+          required: false

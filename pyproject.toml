@@ -1,0 +1,111 @@
+[build-system]
+requires = ["maturin>=1.8,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "rwebly"
+version = "1.0.0"
+description = "Lightweight async Chrome DevTools Protocol browser automation for Python — no injected scripts, no Node driver"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "MintSource" }]
+maintainers = [{ name = "MintSource" }]
+keywords = [
+  "browser automation",
+  "cdp",
+  "chrome devtools protocol",
+  "playwright alternative",
+  "selenium alternative",
+  "chromium",
+  "headless chrome",
+  "websocket",
+  "async",
+  "rust",
+  "mintsource",
+  "coffeecms",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Rust",
+  "Topic :: Internet :: WWW/HTTP :: Browsers",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+dependencies = ["websockets>=12"]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-asyncio>=0.23",
+  "pytest-cov>=5.0",
+  "hypothesis>=6.100",
+  "playwright>=1.40",
+  "psutil>=5.9",
+  "Pillow>=10.0",
+  "PyYAML>=6.0",
+  "maturin>=1.8,<2.0",
+]
+benchmark = ["playwright>=1.40", "psutil>=5.9"]
+docs = ["mkdocs-material>=9.5"]
+
+[project.scripts]
+rwebly = "rwebly.cli:main"
+
+[project.urls]
+Homepage = "https://mintsource.dev/?utm_source=pypi&utm_medium=project_url&utm_campaign=rwebly"
+"MintSource (Developer)" = "https://mintsource.dev/?utm_source=pypi&utm_medium=project_url&utm_campaign=rwebly&utm_content=developer"
+Repository = "https://github.com/coffeecms/rwebly"
+Documentation = "https://github.com/coffeecms/rwebly#readme"
+Changelog = "https://github.com/coffeecms/rwebly/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/coffeecms/rwebly/issues"
+"Source Code" = "https://github.com/coffeecms/rwebly"
+"MintSource Rust catalogue" = "https://mintsource.dev/categories/rust-projects-libraries?utm_source=pypi&utm_medium=project_url&utm_campaign=rwebly"
+"MintSource services" = "https://mintsource.dev/jobs?utm_source=pypi&utm_medium=project_url&utm_campaign=rwebly"
+
+[tool.maturin]
+python-source = "python"
+module-name = "rwebly._core"
+features = ["pyo3/extension-module"]
+include = [
+  { path = "python/rwebly/py.typed", format = "sdist" },
+  { path = "python/rwebly/_core.pyi", format = "sdist" },
+  { path = "README.md", format = "sdist" },
+  { path = "CHANGELOG.md", format = "sdist" },
+  { path = "LICENSE", format = "sdist" },
+  { path = "assets/**", format = "sdist" },
+]
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+asyncio_mode = "auto"
+markers = [
+  "browser: requires a real Chrome/Chromium/Edge executable",
+  "slow: takes more than a few seconds",
+  "benchmark: performance or memory check",
+  "hypothesis: property-based test",
+]
+filterwarnings = [
+  "error",
+  "ignore::DeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["rwebly"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:"]

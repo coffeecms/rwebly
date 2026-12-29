@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DOM Playground</title>
+  <style>
+    .hover-zone { width: 140px; height: 40px; background: #ddeeff; }
+    .hidden-box { display: none; }
+    #zero { width: 0; height: 0; overflow: hidden; }
+    #invisible { visibility: hidden; width: 40px; height: 20px; }
+    #opacity0 { opacity: 0; width: 40px; height: 20px; }
+    #editable { width: 160px; min-height: 24px; border: 1px solid #999; }
+    #scroll-box { height: 80px; width: 200px; overflow: auto; border: 1px solid #999; }
+    #scroll-inner { height: 420px; position: relative; }
+    #deep { position: absolute; bottom: 4px; left: 10px; }
+  </style>
+</head>
+<body>
+  <h1 id="heading" class="dark" data-test="alpha" data-empty="">DOM Heading</h1>
+  <p id="para" class="lead">Hello <b>RWebly</b> world</p>
+  <ul id="list">
+    <li class="item" data-index="0">Item 0</li>
+    <li class="item" data-index="1">Item 1</li>
+    <li class="item" data-index="2">Item 2</li>
+    <li class="item" data-index="3">Item 3</li>
+    <li class="item" data-index="4">Item 4</li>
+  </ul>
+  <span class="dup">first</span>
+  <span class="dup">second</span>
+  <span class="dup">third</span>
+
+  <div id="hidden-box" class="hidden-box">display none</div>
+  <div id="hidden-attr" hidden>hidden attribute</div>
+  <div id="invisible">visibility hidden</div>
+  <div id="opacity0">opacity zero</div>
+  <div id="zero"></div>
+  <div id="empty"></div>
+
+  <input id="text" type="text" value="hello">
+  <input id="empty-input" type="text">
+  <input id="disabled" type="text" value="nope" disabled>
+  <input id="readonly" type="text" value="read only" readonly>
+  <input id="checkbox" type="checkbox">
+  <input id="checked" type="checkbox" checked>
+  <input id="radio" type="radio" name="choice" value="a">
+  <input id="number" type="number" value="5">
+  <input id="file" type="file" multiple>
+  <textarea id="textarea">start</textarea>
+  <div id="editable" contenteditable="true">editable text</div>
+  <select id="select">
+    <option value="r">Red</option>
+    <option value="g" selected>Green</option>
+    <option value="b">Blue</option>
+  </select>
+  <select id="multi" multiple>
+    <option value="a">Alpha</option>
+    <option value="b">Beta</option>
+    <option value="c">Gamma</option>
+  </select>
+
+  <button id="button" type="button">Click me</button>
+  <button id="disabled-btn" type="button" disabled>Disabled</button>
+  <button id="add-button" type="button">Add element</button>
+  <button id="dbl-button" type="button">Double click</button>
+  <div id="hover-target" class="hover-zone">Hover zone</div>
+  <a id="nav-link" href="page2.html">Next page</a>
+
+  <form id="quick-form" action="/submit" method="get">
+    <input id="q" name="q" type="text" value="">
+    <button id="quick-submit" type="submit">Send</button>
+  </form>
+
+  <div id="scroll-box">
+    <div id="scroll-inner">
+      <button id="deep" type="button">Deep button</button>
+    </div>
+  </div>
+
+  <div id="results"></div>
+  <div id="events"></div>
+  <div id="late-container"></div>
+
+  <script>
+    window.__events = [];
+    window.__clicks = 0;
+    window.__dblclicks = 0;
+    window.__contextmenu = 0;
+    window.__keydowns = [];
+    window.__inputs = 0;
+    window.__changes = 0;
+
+    const button = document.getElementById('button');
+    button.addEventListener('click', () => {
+      window.__clicks += 1;
+      document.getElementById('results').textContent = 'clicked ' + window.__clicks;
+      window.__events.push('click');
+    });
+    const dbl = document.getElementById('dbl-button');
+    dbl.addEventListener('dblclick', () => {
+      window.__dblclicks += 1;
+      document.getElementById('results').textContent = 'dblclick ' + window.__dblclicks;
+    });
+    dbl.addEventListener('click', () => window.__events.push('dbl-click'));
+    document.addEventListener('contextmenu', (event) => {
+      window.__contextmenu += 1;
+      window.__events.push('contextmenu');
+      event.preventDefault();
+    });
+    document.addEventListener('keydown', (event) => {
+      window.__keydowns.push(event.key + (event.ctrlKey ? '+ctrl' : '') + (event.shiftKey ? '+shift' : ''));
+    });
+    document.getElementById('text').addEventListener('input', () => { window.__inputs += 1; });
+    document.getElementById('text').addEventListener('change', () => { window.__changes += 1; });
+    const hover = document.getElementById('hover-target');
+    hover.addEventListener('mouseenter', () => { window.__events.push('mouseenter'); });
+    hover.addEventListener('mouseover', () => { window.__events.push('mouseover'); });
+    document.getElementById('deep').addEventListener('click', () => {
+      window.__events.push('deep-click');
+      document.getElementById('results').textContent = 'deep clicked';
+    });
+    document.getElementById('add-button').addEventListener('click', () => {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'added';
+        el.textContent = 'Added later';
+        document.getElementById('late-container').appendChild(el);
+      }, 120);
+    });
+  </script>
+</body>
+</html>

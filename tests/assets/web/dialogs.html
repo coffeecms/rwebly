@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Dialogs Page</title>
+</head>
+<body>
+  <h1>Dialogs</h1>
+  <button id="alert" onclick="alert('Hello alert')">Alert</button>
+  <button id="confirm" onclick="document.getElementById('out').textContent = String(confirm('Are you sure?'))">Confirm</button>
+  <button id="prompt" onclick="document.getElementById('out').textContent = String(prompt('Your name?', 'Default'))">Prompt</button>
+  <div id="out">none</div>
+</body>
+</html>

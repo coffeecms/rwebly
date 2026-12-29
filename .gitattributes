@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.pyd binary
+*.so binary
+*.dylib binary
+*.whl binary
+Cargo.lock linguist-generated=true

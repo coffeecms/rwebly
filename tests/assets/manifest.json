@@ -1,0 +1,63 @@
+{
+  "project": "rwebly",
+  "version": "1.0.0",
+  "developer": "MintSource",
+  "base": "tests/assets",
+  "files": [
+    {
+      "path": "tests/assets/logo.png",
+      "bytes": 3253,
+      "sha256": "e1e94a514f9b8a6f6bb969d63e205473c045ddad82e3929e3ddd360581a6a36f"
+    },
+    {
+      "path": "tests/assets/upload.txt",
+      "bytes": 22,
+      "sha256": "98dbf4a55728fac051b574b86205cfd65bb11f6e074bf1d12489e11ed7877121"
+    },
+    {
+      "path": "tests/assets/upload2.txt",
+      "bytes": 17,
+      "sha256": "e65dba71a0da3c05a39b4b99f2063a529c146cf41617b49becd808a5acfce7fd"
+    },
+    {
+      "path": "tests/assets/web/dialogs.html",
+      "bytes": 500,
+      "sha256": "71378f3515abe9836eaa1f65d396563b1e1e43b2eb8a5e365f85587c10925b73"
+    },
+    {
+      "path": "tests/assets/web/dom.html",
+      "bytes": 5115,
+      "sha256": "75c4ead0013a912c909f2b2289519997ac557fad13219bf28ac3940d01c527fc"
+    },
+    {
+      "path": "tests/assets/web/form.html",
+      "bytes": 783,
+      "sha256": "51266032b7856f3fb6c7cd13444e345d1c43de6389387c49a679477479ebf9e2"
+    },
+    {
+      "path": "tests/assets/web/index.html",
+      "bytes": 437,
+      "sha256": "7a0598b2e171287b646fac3132bbae26dd31358658a5a3f6660ca673218b4cff"
+    },
+    {
+      "path": "tests/assets/web/logo.png",
+      "bytes": 266,
+      "sha256": "e35d1f9ca93dc499dd04f1d4868f6e3cf2e2f0baad2ceeccb0971afbf51a1b98"
+    },
+    {
+      "path": "tests/assets/web/network.html",
+      "bytes": 520,
+      "sha256": "aa6be515c587b17b93deda74bca6cb2d2fd4fb609bf47c47f6ef3cd29f3725fd"
+    },
+    {
+      "path": "tests/assets/web/page2.html",
+      "bytes": 215,
+      "sha256": "72dbc18a5c6be6be72ffa808c54285cbbc337a2158de5b06e12031795384d21c"
+    },
+    {
+      "path": "tests/assets/web/scroll.html",
+      "bytes": 478,
+      "sha256": "cb44c88a649b246579c53bc857008688087f73c1aa74cc4bda2e319d85eed886"
+    }
+  ]
+}

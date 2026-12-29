@@ -376,6 +376,20 @@ def test_build_launch_args_gpu_override_keeps_gpu_flag(tmp_path: Path) -> None:
     assert "--disable-gpu" not in args
 
 
+def test_build_launch_args_no_sandbox_environment(monkeypatch, tmp_path: Path) -> None:
+    monkeypatch.delenv("RWEBLY_NO_SANDBOX", raising=False)
+    assert "--no-sandbox" not in build_launch_args(tmp_path)
+    for value in ("1", "true", "YES", "on"):
+        monkeypatch.setenv("RWEBLY_NO_SANDBOX", value)
+        args = build_launch_args(tmp_path)
+        assert args.count("--no-sandbox") == 1
+        # An explicit user flag is not duplicated.
+        explicit = build_launch_args(tmp_path, args=["--no-sandbox"])
+        assert explicit.count("--no-sandbox") == 1
+    monkeypatch.setenv("RWEBLY_NO_SANDBOX", "0")
+    assert "--no-sandbox" not in build_launch_args(tmp_path)
+
+
 @pytest.mark.parametrize(
     "kwargs",
     [

@@ -269,6 +269,10 @@ def build_launch_args(
     flags.extend(_BASE_FLAGS)
     if os.name != "nt":
         flags.append("--disable-dev-shm-usage")
+    no_sandbox_env = os.environ.get("RWEBLY_NO_SANDBOX", "").strip().lower() in ("1", "true", "yes", "on")
+    is_root = hasattr(os, "geteuid") and os.geteuid() == 0
+    if (no_sandbox_env or is_root) and "--no-sandbox" not in filtered:
+        flags.append("--no-sandbox")
     if headless and not user_gpu_override:
         flags.append("--disable-gpu")
     if not user_window_size:
@@ -1110,6 +1114,10 @@ def _read_stderr(path: Path) -> str:
     except OSError:
         return ""
     lines = [line.strip() for line in data.splitlines() if line.strip()]
+    markers = ("FATAL", "ERROR:", "No usable sandbox", "sandbox", "Missing X server", "cannot open display")
+    important = [line for line in lines if any(marker in line for marker in markers)]
+    if important:
+        return " | ".join(important[:6])[:1200]
     return " | ".join(lines[-8:])[:1200]
 
 

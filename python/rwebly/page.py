@@ -537,29 +537,39 @@ class Page:
             params["referrer"] = referrer
         if referrer_policy is not None:
             params["referrerPolicy"] = referrer_policy
-        self._document_responses.pop(self._main_frame_id or "", None)
-        waiter = self._load_waiter(wait_until, effective)
-        if waiter is None:
-            try:
-                result = await self._send("Page.navigate", params, timeout=effective)
-            except CDPTimeoutError as exc:
-                raise WaitTimeoutError(f"navigation to {url!r} did not start within {effective}s: {exc}") from exc
-            if result.get("errorText"):
-                raise NavigationError(f"navigation to {url!r} failed: {result['errorText']}")
-            # With wait_until="none" the frameNavigated event may not have been
-            # dispatched yet; record the target URL the browser accepted.
-            self._url = url
-            return self._navigation_result(result)
-        async with waiter:
-            try:
-                result = await self._send("Page.navigate", params, timeout=effective)
-            except CDPTimeoutError as exc:
-                raise WaitTimeoutError(f"navigation to {url!r} timed out after {effective}s: {exc}") from exc
-            error_text = result.get("errorText")
-            if error_text:
-                raise NavigationError(f"navigation to {url!r} failed: {error_text}")
-            await self._await_waiter(waiter, f"navigation to {url!r} ({wait_until})")
-        return self._navigation_result(result)
+        last_error = ""
+        # A freshly created tab can still be committing its initial about:blank
+        # load; Chromium may report net::ERR_ABORTED for a navigation issued in
+        # that window. Retry that transient result a couple of times.
+        for attempt in range(3):
+            self._document_responses.pop(self._main_frame_id or "", None)
+            waiter = self._load_waiter(wait_until, effective)
+            if waiter is None:
+                try:
+                    result = await self._send("Page.navigate", params, timeout=effective)
+                except CDPTimeoutError as exc:
+                    raise WaitTimeoutError(f"navigation to {url!r} did not start within {effective}s: {exc}") from exc
+                error_text = result.get("errorText")
+                if not error_text:
+                    # With wait_until="none" the frameNavigated event may not have been
+                    # dispatched yet; record the target URL the browser accepted.
+                    self._url = url
+                    return self._navigation_result(result)
+            else:
+                async with waiter:
+                    try:
+                        result = await self._send("Page.navigate", params, timeout=effective)
+                    except CDPTimeoutError as exc:
+                        raise WaitTimeoutError(f"navigation to {url!r} timed out after {effective}s: {exc}") from exc
+                    error_text = result.get("errorText")
+                    if not error_text:
+                        await self._await_waiter(waiter, f"navigation to {url!r} ({wait_until})")
+                        return self._navigation_result(result)
+            last_error = str(error_text)
+            if last_error != "net::ERR_ABORTED" or attempt == 2:
+                break
+            await asyncio.sleep(0.05)
+        raise NavigationError(f"navigation to {url!r} failed: {last_error}")
 
     async def set_content(
         self,

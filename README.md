@@ -116,6 +116,10 @@ or Brave). RWebly locates it automatically, including browsers downloaded by Pla
 (`~/.cache/ms-playwright`, `%LOCALAPPDATA%\ms-playwright`). Builds are abi3 wheels for
 Windows, Linux and macOS.
 
+> **Containers / CI on Linux:** if Chromium's sandbox is unavailable (for example AppArmor-restricted
+> Ubuntu 24.04 runners or Docker running as root), set `RWEBLY_NO_SANDBOX=1` (or pass `--no-sandbox`
+> in `args`) to let RWebly add `--no-sandbox`. The default keeps Chromium's sandbox enabled.
+
 <details>
 <summary>Build from source</summary>
 

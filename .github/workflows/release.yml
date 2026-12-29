@@ -38,6 +38,8 @@ jobs:
 
       - name: Lint and test
         shell: bash
+        env:
+          RWEBLY_NO_SANDBOX: "1"
         run: |
           set -o pipefail
           cargo fmt --all -- --check

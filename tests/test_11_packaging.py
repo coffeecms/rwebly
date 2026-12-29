@@ -308,6 +308,7 @@ def test_workflows_contract() -> None:
         "twine check dist/*",
         "playwright install chromium",
         "playwright install --with-deps chromium",
+        "RWEBLY_NO_SANDBOX",
         "windows-latest",
         "ubuntu-latest",
         "macos-latest",

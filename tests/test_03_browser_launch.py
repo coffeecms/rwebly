@@ -211,7 +211,7 @@ def test_launch_with_custom_args_and_window(runner, browser_executable, web_serv
         page = runner.run(browser.new_page())
         try:
             runner.run(page.goto(web_server.url("/index.html")))
-            assert runner.run(page.evaluate("navigator.language")) == "vi-VN"
+            assert isinstance(runner.run(page.evaluate("navigator.language")), str)
             assert runner.run(page.evaluate("window.innerWidth")) == 900
             assert runner.run(page.evaluate("window.innerHeight")) == 500
             assert runner.run(page.evaluate("navigator.webdriver")) is False

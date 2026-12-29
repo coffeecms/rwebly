@@ -77,18 +77,32 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install "maturin>=1.8,<2" websockets pytest pytest-asyncio pytest-cov hypothesis playwright psutil Pillow PyYAML
 
-      - name: Install Chromium for integration tests
+      - name: Install Chromium for integration tests (Windows/macOS)
+        if: runner.os != 'Linux'
         run: python -m playwright install chromium
 
-      - name: Install Chromium system libraries (Linux)
+      - name: Install Chromium and system dependencies (Linux)
         if: runner.os == 'Linux'
-        run: sudo python -m playwright install-deps chromium
+        run: python -m playwright install --with-deps chromium
 
       - name: Build and install the extension (editable)
         run: python -m pip install -e . --no-build-isolation
 
       - name: Run the test-suite
-        run: python -m pytest -q --cov=rwebly --cov-branch --cov-report=term-missing:skip-covered
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m pytest -q --cov=rwebly --cov-branch --cov-report=term-missing:skip-covered 2>&1 | tee pytest-output.txt
+
+      - name: Report test failures as annotations
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f pytest-output.txt ]; then
+            grep -E "^(FAILED|ERROR)|short test summary|^E   |^_{5,}" pytest-output.txt | tail -n 25 | while IFS= read -r line; do
+              echo "::error title=pytest::$line"
+            done
+          fi
 
       - name: Smoke-test the command line interface
         run: |

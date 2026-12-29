@@ -34,16 +34,26 @@ jobs:
           python -m pip install -e . --no-build-isolation
 
       - name: Install Chromium for integration tests
-        run: |
-          python -m playwright install chromium
-          sudo python -m playwright install-deps chromium
+        run: python -m playwright install --with-deps chromium
 
       - name: Lint and test
+        shell: bash
         run: |
+          set -o pipefail
           cargo fmt --all -- --check
           cargo clippy --all-targets -- -D warnings
           cargo test --all-targets
-          python -m pytest -q
+          python -m pytest -q 2>&1 | tee pytest-output.txt
+
+      - name: Report test failures as annotations
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f pytest-output.txt ]; then
+            grep -E "^(FAILED|ERROR)|short test summary|^E   |^_{5,}" pytest-output.txt | tail -n 25 | while IFS= read -r line; do
+              echo "::error title=pytest::$line"
+            done
+          fi
 
       - name: Release readiness check
         run: python scripts/check_release.py --allow-dirty
